@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspector AdTech · Simulador de impresión programática</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Learning by Doing · Display & RTB</p>
+      <h1>Inspector AdTech</h1>
+      <p class="subtitle">Sigue el recorrido completo de una impresión publicitaria: slot → ad call → header bidding → GAM → RTB → creatividad → medición.</p>
+    </div>
+    <div class="header-actions">
+      <label class="switch">
+        <input id="teacherMode" type="checkbox" />
+        <span></span>
+        Modo profesor
+      </label>
+      <button id="practiceBtn" class="secondary-btn">DevTools reales</button>
+      <button id="resetBtn" class="ghost-btn">Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="progress-panel">
+      <div class="xp-card">
+        <span id="levelName">Nivel 1 · Inspector Junior</span>
+        <div class="xp-bar"><div id="xpFill"></div></div>
+        <small><span id="xpValue">0</span> XP</small>
+      </div>
+      <ol id="progressList" class="progress-list"></ol>
+      <div class="badges">
+        <h3>Insignias</h3>
+        <div id="badgesList"></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="top-strip">
+        <div>
+          <span id="stepCounter" class="pill">Paso 1/11</span>
+          <h2 id="stepTitle">El Slot</h2>
+        </div>
+        <div class="nav-actions">
+          <button id="prevBtn" class="ghost-btn">Anterior</button>
+          <button id="completeBtn" class="primary-btn">Completar reto</button>
+          <button id="nextBtn" class="secondary-btn" disabled>Siguiente</button>
+        </div>
+      </div>
+
+      <div class="grid-panels">
+        <section class="panel browser-panel">
+          <div class="panel-title">Panel 1 · Web simulada</div>
+          <div class="fake-browser">
+            <div class="browser-top"><span></span><span></span><span></span><p>https://publisher-demo.es/articulo</p></div>
+            <article class="publisher-page">
+              <header class="publisher-head">Diario Demo</header>
+              <p class="tag">Marketing · Tecnología</p>
+              <h3>Qué pasa realmente cuando una página carga publicidad</h3>
+              <p>Este artículo simula una página de un publisher con inventario publicitario display.</p>
+              <div id="adSlot" class="ad-slot empty">
+                <div class="slot-label">Ad slot 300x250</div>
+                <div id="bannerCreative" class="banner-creative">
+                  <strong>Marca anunciante</strong>
+                  <span>Creatividad 300x250</span>
+                  <button>Ver oferta</button>
+                </div>
+              </div>
+              <p>El usuario sigue leyendo. El banner puede entrar o salir del viewport según el scroll.</p>
+              <div id="viewportMarker" class="viewport-marker">Viewport / zona visible</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel network-panel">
+          <div class="panel-title">Panel 2 · DevTools Network</div>
+          <div class="network-toolbar"><span>● recording</span><span>Filter</span><span>Preserve log</span><span>Disable cache</span></div>
+          <table class="network-table">
+            <thead><tr><th>Name</th><th>Status</th><th>Type</th><th>Domain</th><th>Size</th><th>Time</th></tr></thead>
+            <tbody id="networkRows"></tbody>
+          </table>
+        </section>
+
+        <section class="panel ecosystem-panel">
+          <div class="panel-title">Panel 3 · Ecosistema programático</div>
+          <div id="ecosystem" class="ecosystem"></div>
+        </section>
+
+        <section class="panel learning-panel">
+          <div class="panel-title">Panel 4 · Aprendizaje</div>
+          <div id="learningContent"></div>
+          <div id="teacherNotes" class="teacher-notes hidden"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="practiceDialog" class="practice-dialog">
+    <button id="closePractice" class="dialog-close">×</button>
+    <h2>Modo práctica · DevTools reales</h2>
+    <p>Abre Chrome DevTools con <kbd>F12</kbd> o <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>. Entra en la pestaña <strong>Network</strong>, recarga la página y filtra por estos términos.</p>
+    <div class="practice-grid">
+      <div><h3>Reto 1 · Marca.com</h3><ul><li>Busca <code>securepubads</code> o <code>gampad/ads</code>.</li><li>Localiza el tamaño del banner: <code>sz=300x250</code>, <code>728x90</code>, etc.</li></ul></div>
+      <div><h3>Reto 2 · El País</h3><ul><li>Busca assets creativos: <code>.jpg</code>, <code>.js</code>, <code>iframe</code>.</li><li>Intenta encontrar píxeles de impresión o medición.</li></ul></div>
+      <div><h3>Reto 3 · Explicación oral</h3><p>Explica sin mirar apuntes: Slot → Header Bidding → GAM → SSP → Exchange → DSP → Creatividad → Impresión.</p></div>
+    </div>
+  </dialog>
+
+  <script src="data/tutorial.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
